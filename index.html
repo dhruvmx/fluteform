@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>Fluteform / Panel studies</title
+  ><style>
+    body {
+      background: #f6ecdb;
+      color: #342017;
+      max-width: 850px;
+      margin: 4vw auto;
+      padding: 0 4vw;
+      font: 17px/1.5 Arial;
+    }
+    header,
+    section,
+    label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    header {
+      border-bottom: 2px solid;
+      padding: 12px 0;
+      font: bold 14px monospace;
+    }
+    h1 {
+      font: normal clamp(40px, 7vw, 80px)/1 Georgia;
+      letter-spacing: -2px;
+      margin: 26px 0;
+    }
+    article {
+      background: #40241c;
+      color: #fff4dc;
+      padding: 18px;
+      border-radius: 6px;
+    }
+    svg {
+      width: 100%;
+      display: block;
+    }
+    small {
+      font: 13px monospace;
+    }
+    output {
+      font: bold 42px Georgia;
+      color: #ffad61;
+    }
+    main {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 25px;
+      padding: 25px 0;
+    }
+    input {
+      width: 100%;
+      accent-color: #af3911;
+    }
+    button {
+      background: #a93912;
+      color: white;
+      font: inherit;
+      padding: 12px;
+      border: 0;
+      cursor: pointer;
+      border-radius: 4px;
+    }
+    summary {
+      cursor: pointer;
+    }
+    details {
+      border-top: 1px solid;
+      padding: 18px 0;
+    }
+    p {
+      margin: 10px 0 18px;
+    }
+    @media (max-width: 550px) {
+      main {
+        grid-template-columns: auto;
+      }
+      section {
+        flex-wrap: wrap;
+      }
+    }
+  </style>
+  <header>FF / FLUTEFORM <span>PACKAGING LAB • 01</span></header>
+  <h1>Fold air into a panel.</h1>
+  <p>
+    Compare an ideal paper sandwich with a solid sheet of equal mass. Both use
+    the same fibre material.
+  </p>
+  <article>
+    <section>
+      <small>SECTION / 100 mm span shown</small><small id="height"></small>
+    </section>
+    <svg
+      viewBox="0 0 500 160"
+      id="fig"
+      role="img"
+      aria-label="Two face sheets separated by a zigzag paper core and an equivalent flat strip"
+    ></svg>
+    <section>
+      <div>
+        <small>IDEAL FACE STIFFNESS / SOLID</small><br /><output
+          id="gain"
+        ></output>
+      </div>
+      <div id="mass"></div>
+    </section>
+  </article>
+  <main>
+    <div>
+      <label for="h">Core depth <b id="hv"></b></label
+      ><input id="h" type="range" min="1" max="15" value="5" /><label for="n"
+        >Flutes per 100 mm <b id="nv"></b></label
+      ><input id="n" type="range" min="2" max="20" value="8" />
+    </div>
+    <div>
+      <section>
+        <button id="pin">Pin reference</button
+        ><button id="deep">Deep core</button>
+      </section>
+      <p id="delta" aria-live="polite"></p>
+    </div>
+  </main>
+  <details>
+    <summary>Inspect the geometry and assumptions</summary>
+    <p id="math"></p>
+    Two 0.30 mm skins, a 0.15 mm web and illustrative density 700 kg/m³. The
+    zigzag length factor is √(1+(2h/p)²) for pitch p and depth h. The reference
+    thickness equals both skins plus the web thickness times that factor. The
+    parallel-axis theorem gives the face contribution per unit width. The model
+    assumes perfect bonding, linear elasticity and equal modulus. It neglects
+    shear, crushing, glue, moisture, directionality and web bending. No load
+    rating is implied.
+  </details>
+  <script src="app.js"></script>
+</html>
